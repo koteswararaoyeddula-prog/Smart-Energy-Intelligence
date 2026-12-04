@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">⚡ EnergyIQ</a>
+    <div class="top-right">
+        <span class="live-dot"></span>
+        <span>Monitoring Dashboard</span>
+        <span id="clock">Loading...</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <span class="eyebrow">SMART ENERGY MANAGEMENT SYSTEM</span>
+            <h1>Energy Intelligence</h1>
+            <p>Monitor electricity consumption, discover usage patterns and predict your energy costs.</p>
+        </div>
+        <div class="hero-icon">⚡</div>
+    </section>
+
+    <div id="error-message" class="alert hidden"></div>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">REAL-TIME STYLE MONITORING</span>
+                <h2>Energy Overview</h2>
+            </div>
+            <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+        </div>
+
+        <div class="stats">
+            <article class="stat">
+                <span>Average Voltage</span>
+                <strong id="voltage">--</strong>
+                <small>Volts (V)</small>
+                <div class="stat-icon">🔌</div>
+            </article>
+
+            <article class="stat">
+                <span>Current</span>
+                <strong id="current">--</strong>
+                <small>Amperes (A)</small>
+                <div class="stat-icon">🔋</div>
+            </article>
+
+            <article class="stat">
+                <span>Power</span>
+                <strong id="power">--</strong>
+                <small>Watts (W)</small>
+                <div class="stat-icon">⚡</div>
+            </article>
+
+            <article class="stat">
+                <span>Today's Energy</span>
+                <strong id="today-energy">--</strong>
+                <small>kWh</small>
+                <div class="stat-icon">📊</div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ANALYTICS</span>
+                <h2>Energy Consumption</h2>
+            </div>
+            <span class="tag">Historical readings</span>
+        </div>
+
+        <div class="chart-card">
+            <canvas id="energyChart"></canvas>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="eyebrow">PREDICTIVE ANALYTICS</span>
+        <h2>Energy Prediction</h2>
+
+        <div class="prediction-grid">
+            <article class="prediction-card">
+                <span>Estimated Monthly Consumption</span>
+                <strong id="prediction">-- kWh</strong>
+                <p>Based on available daily historical readings.</p>
+            </article>
+
+            <article class="prediction-card">
+                <span>Estimated Monthly Electricity Bill</span>
+                <strong id="bill">₹--</strong>
+                <p id="tariff">Based on configured tariff.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DEVICE MANAGEMENT</span>
+                <h2>Connected Devices</h2>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Category</th>
+                        <th>Rated Power</th>
+                        <th>Recorded Energy</th>
+                        <th>Status</th>
+                        <th>Control</th>
+                    </tr>
+                </thead>
+                <tbody id="device-list">
+                    <tr><td colspan="6">Loading devices...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SYSTEM ALERTS</span>
+                <h2>Usage Anomalies</h2>
+            </div>
+        </div>
+        <div id="anomalies" class="alerts">
+            <p class="muted">Checking energy usage...</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="eyebrow">MANUAL SENSOR INPUT</span>
+        <h2>Add Energy Reading</h2>
+
+        <form id="reading-form" class="input-card">
+            <label for="device-id">Device</label>
+            <select id="device-id" required></select>
+
+            <div class="form-grid">
+                <div>
+                    <label for="voltage-input">Voltage (V)</label>
+                    <input id="voltage-input" type="number" min="100" max="300" step="0.01" value="230" required>
+                </div>
+
+                <div>
+                    <label for="current-input">Current (A)</label>
+                    <input id="current-input" type="number" min="0" max="100" step="0.001" value="2" required>
+                </div>
+
+                <div>
+                    <label for="power-input">Power (W)</label>
+                    <input id="power-input" type="number" min="0" max="20000" step="0.01" value="460" required>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Save Energy Reading</button>
+            <p id="form-message" class="muted"></p>
+        </form>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DATA REPORTS</span>
+                <h2>Energy Records</h2>
+            </div>
+            <a class="download-btn" href="/api/export">⬇ Download CSV</a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Voltage</th>
+                        <th>Current</th>
+                        <th>Power</th>
+                        <th>Energy</th>
+                        <th>Time (IST)</th>
+                    </tr>
+                </thead>
+                <tbody id="reading-list">
+                    <tr><td colspan="6">Loading records...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="health-panel">
+        <span class="live-dot"></span>
+        <strong>Backend System</strong>
+        <span id="health-status">Checking...</span>
+        <a href="/health" target="_blank">Health Check ↗</a>
+    </section>
+
+</main>
+
+<footer>
+    <strong>EnergyIQ</strong> · Smart Energy Intelligence
+    <p>Educational energy monitoring and prediction platform.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+      </html>
+      
