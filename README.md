@@ -1,9 +1,14 @@
-
-# Smart Energy Intelligence ⚡
+Smart Energy Intelligence ⚡
 
 An advanced educational energy monitoring and analytics platform.
 
-## Features
+🌐 Project Links
+
+Live Website: https://smart-energy-intelligence.onrender.com/
+
+GitHub Repository: https://github.com/koteswararaoyeddula-prog/Smart-Energy-Intelligence
+
+🚀 Features
 
 - Energy monitoring dashboard
 - Voltage, current and power readings
@@ -20,7 +25,7 @@ An advanced educational energy monitoring and analytics platform.
 - IST timestamps
 - Responsive mobile and laptop interface
 
-## Technology Stack
+🛠 Technology Stack
 
 - Python
 - Flask
@@ -29,52 +34,50 @@ An advanced educational energy monitoring and analytics platform.
 - CSS3
 - JavaScript
 - Chart.js
+- Gunicorn
+- Render
 
-## Installation
+📥 Installation
 
 Install dependencies:
 
-    pip install -r requirements.txt
+pip install -r requirements.txt
 
 Run application:
 
-    python app.py
+python app.py
 
-Open:
+Open in browser:
 
-    http://127.0.0.1:5000
+http://127.0.0.1:5000
 
-## Render Deployment
+☁️ Render Deployment
 
 Build Command:
 
-    pip install -r requirements.txt
+pip install -r requirements.txt
 
 Start Command:
 
-    gunicorn app:app
+gunicorn app:app
 
-## Environment Variables
+⚙️ Environment Variables
 
-DB_PATH = energy.db
+Key| Value
+DB_PATH| energy.db
+ENERGY_TARIFF| 8
 
-ENERGY_TARIFF = 8
+🔌 API Endpoints
 
-## API Endpoints
+Method| Endpoint
+GET| /health
+GET| /api/dashboard
+GET| /api/devices
+POST| /api/readings
+POST| /api/device/1/status
+GET| /api/export
 
-GET /health
-
-GET /api/dashboard
-
-GET /api/devices
-
-POST /api/readings
-
-POST /api/device/1/status
-
-GET /api/export
-
-## Energy Calculation
+⚡ Energy Calculation
 
 Energy (kWh) = Power (W) × Time (hours) / 1000
 
@@ -82,19 +85,41 @@ For one-hour readings:
 
 Energy (kWh) = Power (W) / 1000
 
-## Prediction
+📊 Prediction
 
-Monthly energy prediction uses the average of
-available daily energy totals multiplied by 30.
+Monthly energy prediction uses the average of available daily energy totals multiplied by 30.
 
 Estimated bill = Predicted kWh × Electricity tariff.
 
-## Important
+📱 Compatibility
+
+- Android Mobile
+- iPhone
+- Windows Laptop
+- Desktop Browsers
+- Tablet Devices
+
+🔒 Important
 
 This is an educational simulation.
 
-It does not connect to actual electricity meters.
-It does not control physical electrical devices.
-Predictions are estimates, not guaranteed bills.
+- It does not connect to actual electricity meters.
+- It does not control physical electrical devices.
+- Predictions are estimates, not guaranteed bills.
+- Use a persistent database for production deployment.
 
-Use a persistent database for production deployment.
+👨‍💻 Project Information
+
+Project: Smart Energy Intelligence
+
+Category: Advanced IoT & Energy Analytics Educational Project
+
+Developer: Y Koteswararao
+
+Hosting: Render
+
+Source Code: GitHub
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
